@@ -9,11 +9,18 @@ import SwiftUI
 
 struct HikeDetailScreen: View {
     let hike: Hike
+    @State private var zoomed: Bool = false
+    
     var body: some View {
         VStack {
             Image(hike.photo)
                 .resizable()
-                .aspectRatio(contentMode: .fit)
+                .aspectRatio(contentMode: zoomed ? .fill : .fit)
+                .onTapGesture {
+                    withAnimation {
+                        zoomed.toggle()
+                    }
+                }
             Text(hike.name)
                 .font(.title)
             Text("Distance: \(hike.distance.formatted()) miles")
