@@ -12,4 +12,6 @@ struct Hike: Identifiable, Hashable {
     let name: String
     let photo: String
     let distance: Double
+    let visited: Bool
+    let description: String
 }
